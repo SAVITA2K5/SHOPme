@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - ShopMe</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">🛒 ShopMe</a>
+            <div class="nav-search">
+                <input type="text" placeholder="Search products..." id="search-bar">
+            </div>
+            <div class="nav-right">
+                <div class="location-selector">
+                    📍 <span>New York</span>
+                </div>
+                <a href="profile.html" class="nav-icon">👤</a>
+                <a href="wishlist.html" class="nav-icon">❤️</a>
+                <a href="cart.html" class="nav-icon">🛒<span class="badge" id="cart-count">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div style="max-width: 1400px; margin: 0 auto; padding: 30px 20px;">
+        <h1 style="margin-bottom: 30px; color: #1b5e3f;">🛍️ All Products</h1>
+
+        <div style="display: grid; grid-template-columns: 250px 1fr; gap: 30px;">
+            <!-- Filters Sidebar -->
+            <div>
+                <div class="filters-container">
+                    <div class="filter-group">
+                        <h3>🔍 Search</h3>
+                        <input type="text" id="search-products" placeholder="Search..." style="width: 100%; padding: 10px; border: 1px solid #e0e0e0; border-radius: 4px;">
+                    </div>
+
+                    <div class="filter-group">
+                        <h3>📂 Category</h3>
+                        <select id="category-filter" style="width: 100%; padding: 10px; border: 1px solid #e0e0e0; border-radius: 4px;">
+                            <option value="all">All Categories</option>
+                            <option value="Vegetables">Vegetables</option>
+                            <option value="Fruits">Fruits</option>
+                            <option value="Dairy">Dairy</option>
+                            <option value="Bakery">Bakery</option>
+                            <option value="Dry Fruits">Dry Fruits</option>
+                            <option value="Grains">Grains</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <h3>💰 Price Range</h3>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px;">
+                            <span>₹0</span>
+                            <span id="price-display">₹500</span>
+                        </div>
+                        <input type="range" id="price-range" min="0" max="500" value="500" style="width: 100%;">
+                    </div>
+
+                    <div class="filter-group">
+                        <h3>🏷️ Brand</h3>
+                        <select id="brand-filter" style="width: 100%; padding: 10px; border: 1px solid #e0e0e0; border-radius: 4px;">
+                            <option value="all">All Brands</option>
+                            <option value="Fresh Farms">Fresh Farms</option>
+                            <option value="Green Valley">Green Valley</option>
+                            <option value="Tropical Fresh">Tropical Fresh</option>
+                            <option value="Hill Orchards">Hill Orchards</option>
+                            <option value="Citrus Plus">Citrus Plus</option>
+                            <option value="DairyFresh">DairyFresh</option>
+                            <option value="Cheese Kingdom">Cheese Kingdom</option>
+                            <option value="Bake House">Bake House</option>
+                            <option value="Leafy Greens">Leafy Greens</option>
+                            <option value="Berry Farms">Berry Farms</option>
+                            <option value="Vineyard Fresh">Vineyard Fresh</option>
+                            <option value="Nutty Best">Nutty Best</option>
+                            <option value="Golden Grain">Golden Grain</option>
+                            <option value="Pasta King">Pasta King</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 20px;" onclick="location.reload()">Reset Filters</button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div>
+                <div id="products-grid" class="products-grid">
+                    <!-- Products will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>🛒 ShopMe</h4>
+                <p>Fresh groceries delivered to your home in 2-4 hours.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="discount.html">Discounts</a></li>
+                    <li><a href="recipes.html">Recipes</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Delivery Info</a></li>
+                    <li><a href="#">Returns</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 ShopMe Grocery Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/products.js"></script>
+    <script>
+        // Update price display
+        document.getElementById('price-range').addEventListener('input', (e) => {
+            document.getElementById('price-display').textContent = '₹' + e.target.value;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - ShopMe</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">🛒 ShopMe</a>
+            <div class="nav-search">
+                <input type="text" placeholder="Search products..." onclick="window.location.href='products.html'">
+            </div>
+            <div class="nav-right">
+                <div class="location-selector">
+                    📍 <span>New York</span>
+                </div>
+                <a href="profile.html" class="nav-icon">👤</a>
+                <a href="wishlist.html" class="nav-icon">❤️</a>
+                <a href="cart.html" class="nav-icon">🛒<span class="badge" id="cart-count">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="faq-container">
+        <h1 style="margin-bottom: 10px; color: #1b5e3f;">❓ Frequently Asked Questions</h1>
+        <p style="color: #666; margin-bottom: 40px;">Find answers to common questions about ShopMe</p>
+
+        <!-- Delivery Questions -->
+        <h2 style="color: #1b5e3f; margin-top: 40px; margin-bottom: 20px;">📦 Delivery</h2>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(event)">
+                <span>How long does ShopMe delivery take?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                Usually within 2–4 hours during peak hours. We offer same-day delivery on most orders placed before 11 PM. Express delivery is available for orders above ₹500 with free delivery.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(event)">
+                <span>What is the delivery charge?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                Delivery is FREE on orders above ₹500. For orders below ₹500, a standard delivery charge of ₹50 applies. Some areas may have additional charges.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(event)">
+                <span>Can I change my delivery address?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                You can change your delivery address before the delivery partner is assigned. Once assigned, you can contact our support team to request changes, though it may delay delivery.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(event)">
+                <span>Do you deliver to all areas?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                We currently deliver to major cities. You can check delivery availability by entering your pin code during checkout. We're expanding to new areas regularly.
+            </div>
+        </div>
+
+        <!-- Payment Questions -->
+        <h2 style="color: #1b5e3f; margin-top: 40px; margin-bottom: 20px;">💳 Payment</h2>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(event)">
+                <span>What payment methods do you accept?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                We accept Cash on Delivery (COD), UPI payments (Google Pay, PhonePe, etc.), and Debit/Credit cards. All payment methods are secure and encrypted.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(event)">
+                <span>Is it safe to use my credit card on ShopMe?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                Yes, completely safe. We use industry-standard SSL encryption and follow PCI DSS compliance for all payment transactions. Your card details are never stored on our servers.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(event)">
+                <span>Can I pay partially and pay the rest at delivery?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                Currently, we don't support partial payments. However, with Cash on Delivery, you can pay the full amount when your groceries arrive.
+            </div>
+        </div>
+
+        <!-- Refund & Returns -->
+        <h2 style="color: #1b5e3f; margin-top: 40px; margin-bottom: 20px;">💰 Refunds & Returns</h2>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(event)">
+                <span>What is your return policy?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                Perishable items (fruits, vegetables, dairy) can be returned within 24 hours if damaged or not as described. Non-perishable items have a 7-day return window. Return shipping is free for orders above ₹500.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(event)">
+                <span>How do I request a refund?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                Contact our support team through the contact form or call our customer service. We'll initiate the return process and refund will be processed within 5-7 business days.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(event)">
+                <span>What if my order arrives damaged?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                If you receive damaged items, report it immediately to our support team with photos. We'll replace or refund the damaged items at no extra cost.
+            </div>
+        </div>
+
+        <!-- Discounts & Offers -->
+        <h2 style="color: #1b5e3f; margin-top: 40px; margin-bottom: 20px;">🎁 Discounts & Offers</h2>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(event)">
+                <span>Do you offer discounts for first-time buyers?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                Yes! New users get 5% off on their first order. Additionally, you get free delivery on orders above ₹500. Check for seasonal offers and coupon codes.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(event)">
+                <span>How often are deals updated?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                Our deals are updated daily at 12 AM and 6 PM. We also have weekly mega sales on weekends. Subscribe to our newsletter to get notified about new offers.
+            </div>
+        </div>
+
+        <!-- Account & Orders -->
+        <h2 style="color: #1b5e3f; margin-top: 40px; margin-bottom: 20px;">📋 Account & Orders</h2>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(event)">
+                <span>How do I track my order?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                You can track your order in real-time through the Orders page. You'll also receive SMS and email updates at each stage of delivery.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(event)">
+                <span>Can I modify my order after placing it?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                You can modify orders within 5 minutes of placing. After that, you'll need to cancel and place a new order. Cancel options are available in My Orders.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(event)">
+                <span>How do I contact customer support?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">
+                You can reach our support team via email, phone, or chat. We're available 24/7. Response time is usually within 1-2 hours during business hours.
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>🛒 ShopMe</h4>
+                <p>Fresh groceries delivered to your home in 2-4 hours.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="discount.html">Discounts</a></li>
+                    <li><a href="recipes.html">Recipes</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Delivery Info</a></li>
+                    <li><a href="#">Returns</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 ShopMe Grocery Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Toggle FAQ accordion
+        function toggleFaq(event) {
+            const question = event.currentTarget;
+            question.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

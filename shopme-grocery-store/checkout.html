@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - ShopMe</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">🛒 ShopMe</a>
+            <div class="nav-search">
+                <input type="text" placeholder="Search products..." onclick="window.location.href='products.html'">
+            </div>
+            <div class="nav-right">
+                <div class="location-selector">
+                    📍 <span>New York</span>
+                </div>
+                <a href="profile.html" class="nav-icon">👤</a>
+                <a href="wishlist.html" class="nav-icon">❤️</a>
+                <a href="cart.html" class="nav-icon">🛒<span class="badge" id="cart-count">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="checkout-container">
+        <h1 style="margin-bottom: 30px; color: #1b5e3f;">✅ Checkout</h1>
+
+        <div class="checkout-grid">
+            <!-- Checkout Form -->
+            <form id="checkout-form" class="checkout-form">
+                <!-- Delivery Address Section -->
+                <div class="form-section">
+                    <h3>📍 Delivery Address</h3>
+                    
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" name="name" required placeholder="John Doe">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" name="email" required placeholder="john@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" name="phone" required placeholder="+91 98765 43210">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Address *</label>
+                        <textarea name="address" required placeholder="Street address"></textarea>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label>City *</label>
+                            <input type="text" name="city" required placeholder="New York">
+                        </div>
+                        <div class="form-group">
+                            <label>State *</label>
+                            <input type="text" name="state" required placeholder="NY">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Pin Code *</label>
+                        <input type="text" name="pincode" required placeholder="10001">
+                    </div>
+                </div>
+
+                <!-- Payment Method Section -->
+                <div class="form-section">
+                    <h3>💳 Payment Method</h3>
+                    
+                    <div class="payment-options">
+                        <label class="payment-option selected">
+                            <input type="radio" name="payment-method" value="cod" checked>
+                            <div>
+                                <div style="font-weight: 600;">Cash on Delivery (COD)</div>
+                                <div style="font-size: 12px; color: #999;">Pay when you receive your order</div>
+                            </div>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" value="upi">
+                            <div>
+                                <div style="font-weight: 600;">UPI Payment</div>
+                                <div style="font-size: 12px; color: #999;">Pay using Google Pay, PhonePe, etc.</div>
+                            </div>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" value="card">
+                            <div>
+                                <div style="font-weight: 600;">Debit/Credit Card</div>
+                                <div style="font-size: 12px; color: #999;">Secure payment with your card</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Place Order Button -->
+                <button type="submit" class="btn btn-secondary" style="width: 100%; padding: 15px; font-size: 16px; margin-top: 20px;">
+                    ✅ Place Order
+                </button>
+            </form>
+
+            <!-- Order Summary -->
+            <div class="cart-summary" id="checkout-summary">
+                <h3>Order Summary</h3>
+                <div style="text-align: center; padding: 40px 0; color: #999;">
+                    Loading order details...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>🛒 ShopMe</h4>
+                <p>Fresh groceries delivered to your home in 2-4 hours.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="discount.html">Discounts</a></li>
+                    <li><a href="recipes.html">Recipes</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Delivery Info</a></li>
+                    <li><a href="#">Returns</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 ShopMe Grocery Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/checkout.js"></script>
+    <script>
+        // Update payment option styling
+        document.querySelectorAll('.payment-option input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                document.querySelectorAll('.payment-option').forEach(option => {
+                    option.classList.remove('selected');
+                });
+                e.target.closest('.payment-option').classList.add('selected');
+            });
+        });
+    </script>
+</body>
+</html>

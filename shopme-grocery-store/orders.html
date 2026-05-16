@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders - ShopMe</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">🛒 ShopMe</a>
+            <div class="nav-search">
+                <input type="text" placeholder="Search products..." onclick="window.location.href='products.html'">
+            </div>
+            <div class="nav-right">
+                <div class="location-selector">
+                    📍 <span>New York</span>
+                </div>
+                <a href="profile.html" class="nav-icon">👤</a>
+                <a href="wishlist.html" class="nav-icon">❤️</a>
+                <a href="cart.html" class="nav-icon">🛒<span class="badge" id="cart-count">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="orders-container">
+        <h1 style="margin-bottom: 30px; color: #1b5e3f;">📦 My Orders</h1>
+
+        <div id="orders-container">
+            <!-- Orders will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>🛒 ShopMe</h4>
+                <p>Fresh groceries delivered to your home in 2-4 hours.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="discount.html">Discounts</a></li>
+                    <li><a href="recipes.html">Recipes</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Delivery Info</a></li>
+                    <li><a href="#">Returns</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 ShopMe Grocery Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/orders.js"></script>
+</body>
+</html>

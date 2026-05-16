@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopMe - Fresh Groceries Online</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">🛒 ShopMe</a>
+            <div class="nav-search">
+                <input type="text" placeholder="Search products..." id="nav-search">
+            </div>
+            <div class="nav-right">
+                <div class="location-selector">
+                    📍 <span>New York</span>
+                </div>
+                <a href="profile.html" class="nav-icon" title="Profile">👤</a>
+                <a href="wishlist.html" class="nav-icon" title="Wishlist">❤️</a>
+                <a href="cart.html" class="nav-icon" title="Cart">🛒<span class="badge" id="cart-count">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Slider -->
+    <div style="max-width: 1400px; margin: 40px auto; padding: 0 20px;">
+        <div class="hero-slider">
+            <h1>🎉 Fresh & Organic Groceries</h1>
+            <p>Delivered to your doorstep in 2-4 hours | Get 5% discount on first order</p>
+            <a href="products.html" class="btn btn-primary">Shop Now</a>
+        </div>
+    </div>
+
+    <!-- Categories Section -->
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 20px;">
+        <h2 class="section-title">Shop by Category</h2>
+        <div class="categories">
+            <div class="category-card" onclick="filterByCategory('Vegetables')">
+                <div class="category-icon">🥬</div>
+                <div class="category-name">Vegetables</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Fruits')">
+                <div class="category-icon">🍎</div>
+                <div class="category-name">Fruits</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Dairy')">
+                <div class="category-icon">🥛</div>
+                <div class="category-name">Dairy</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Bakery')">
+                <div class="category-icon">🍞</div>
+                <div class="category-name">Bakery</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Dry Fruits')">
+                <div class="category-icon">🌰</div>
+                <div class="category-name">Dry Fruits</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Grains')">
+                <div class="category-icon">🍚</div>
+                <div class="category-name">Grains</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Products -->
+    <div style="max-width: 1400px; margin: 40px auto; padding: 0 20px;">
+        <h2 class="section-title">Featured Products</h2>
+        <div class="products-grid" id="featured-products">
+            <!-- Products will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Top Deals Section -->
+    <div style="max-width: 1400px; margin: 40px auto; padding: 0 20px;">
+        <h2 class="section-title">🔥 Top Deals Today</h2>
+        <div class="products-grid" id="deals-products">
+            <!-- Products with highest discounts will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>🛒 ShopMe</h4>
+                <p>Fresh groceries delivered to your home in 2-4 hours.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="discount.html">Discounts</a></li>
+                    <li><a href="recipes.html">Recipes</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Delivery Info</a></li>
+                    <li><a href="#">Returns</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 ShopMe Grocery Store. All rights reserved. | Delivering freshness to your doorstep!</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Load featured products
+        document.addEventListener('DOMContentLoaded', () => {
+            // Featured products (first 6)
+            const featured = products.slice(0, 6);
+            const featuredContainer = document.getElementById('featured-products');
+            featured.forEach(product => {
+                const discountedPrice = getDiscountedPrice(product.price, product.discount);
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-image">${product.emoji}</div>
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-price">
+                            <span class="current-price">${formatPrice(discountedPrice)}</span>
+                            <span class="original-price">${formatPrice(product.price)}</span>
+                            <span class="discount-badge">${product.discount}% OFF</span>
+                        </div>
+                        <div style="font-size: 12px; color: #666; margin-bottom: 10px;">${product.brand}</div>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart(${product.id})">Add to Cart</button>
+                            <button class="wishlist-btn" data-product-id="${product.id}" onclick="toggleWishlist(${product.id})">🤍 Wishlist</button>
+                        </div>
+                    </div>
+                `;
+                featuredContainer.appendChild(card);
+            });
+
+            // Top deals (products with highest discounts)
+            const deals = products.sort((a, b) => b.discount - a.discount).slice(0, 6);
+            const dealsContainer = document.getElementById('deals-products');
+            deals.forEach(product => {
+                const discountedPrice = getDiscountedPrice(product.price, product.discount);
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-image">${product.emoji}</div>
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-price">
+                            <span class="current-price">${formatPrice(discountedPrice)}</span>
+                            <span class="original-price">${formatPrice(product.price)}</span>
+                            <span class="discount-badge">${product.discount}% OFF</span>
+                        </div>
+                        <div style="font-size: 12px; color: #666; margin-bottom: 10px;">${product.brand}</div>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart(${product.id})">Add to Cart</button>
+                            <button class="wishlist-btn" data-product-id="${product.id}" onclick="toggleWishlist(${product.id})">🤍 Wishlist</button>
+                        </div>
+                    </div>
+                `;
+                dealsContainer.appendChild(card);
+            });
+
+            updateWishlistButtons();
+        });
+
+        // Navigate to products with category filter
+        function filterByCategory(category) {
+            window.location.href = `products.html?category=${category}`;
+        }
+
+        // Search functionality
+        document.getElementById('nav-search').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const query = e.target.value;
+                window.location.href = `products.html?search=${query}`;
+            }
+        });
+    </script>
+</body>
+</html>
